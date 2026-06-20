@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clon de Google</title>
+    
+    <style>
+        /* 1. EL DISEÑO (CSS) */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Coloreamos las letras del logo una por una */
+        .logo {
+            margin-top: 150px;
+            font-size: 80px;
+            font-weight: bold;
+            letter-spacing: -3px;
+        }
+        .logo span:nth-child(1) { color: #4285F4; } /* G */
+        .logo span:nth-child(2) { color: #EA4335; } /* o */
+        .logo span:nth-child(3) { color: #FBBC05; } /* o */
+        .logo span:nth-child(4) { color: #4285F4; } /* g */
+        .logo span:nth-child(5) { color: #34A853; } /* l */
+        .logo span:nth-child(6) { color: #EA4335; } /* e */
+        
+        /* Contenedor del buscador */
+        form {
+            width: 100%;
+            max-width: 580px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* La barra redondeada */
+        .barra-busqueda {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            padding: 10px 20px;
+            margin-top: 30px;
+            box-sizing: border-box; /* Evita que el padding desborde el ancho */
+        }
+        
+        /* Sombra al pasar el mouse o al hacer clic adentro */
+        .barra-busqueda:hover, .barra-busqueda:focus-within {
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+        }
+
+        input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            padding-left: 10px;
+        }
+
+        .botones {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo">
+        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+    </div>
+
+    <form id="formulario-busqueda">
+        <div class="barra-busqueda">
+            <span>🔍</span>
+            <input type="text" id="input-busqueda" autocomplete="off" autofocus>
+        </div>
+        <div class="botones">
+            <button type="submit">Buscar con Google</button>
+            <button type="button" id="btn-suerte">Me siento con suerte</button>
+        </div>
+    </form>
+
+    <script>
+        const formulario = document.getElementById('formulario-busqueda');
+        const input = document.getElementById('input-busqueda');
+
+        // Escuchamos cuando el usuario envía el formulario (con clic o Enter)
+        formulario.addEventListener('submit', function(evento) {
+            
+            // Cancelamos el parpadeo por defecto de la página
+            evento.preventDefault(); 
+            
+            // Obtenemos lo que escribió el usuario
+            const texto = input.value;
+            
+            // Si el texto no está vacío, lo redirigimos
+            if (texto.trim() !== "") {
+                // Usamos Template Strings (las comillas invertidas ``) para inyectar la variable
+                window.location.href = `https://www.google.com/search?q=${texto}`;
+            }
+        });
+
+        // Lógica del segundo botón
+        document.getElementById('btn-suerte').addEventListener('click', function() {
+            const texto = input.value;
+            if (texto.trim() !== "") {
+                window.location.href = `https://www.google.com/search?btnI=1&q=${texto}`;
+            }
+        });
+    </script>
+</body>
+</html>
